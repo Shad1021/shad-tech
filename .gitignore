@@ -1,2 +1,5 @@
 .DS_Store
 Thumbs.db
+# Keep admin out of search indexes via robots.txt — no need to gitignore it
+# but mark it here for awareness
+

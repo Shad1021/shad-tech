@@ -1,110 +1,392 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071713">
-  <meta name="description" content="Explore products and product demos built by SHAD TECH — BusinessOS, FOCUSLY and GenX.">
-  <title>Products & Demos | SHAD TECH</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="products.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="SHAD TECH products and demos — BusinessOS, FOCUSLY and GenX. Full product breakdowns and screenshots.">
+<title>Products & Demos — SHAD TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="products.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="index.html" aria-label="SHAD TECH home"><span class="brand-mark">S<span>✳</span></span><span>SHAD<span class="brand-light">TECH</span></span></a>
-    <nav aria-label="Main navigation"><a href="index.html">Home</a><a class="active" href="products.html">Products</a><a href="#contact">Contact</a></nav>
-    <a class="header-cta" href="#contact">Let's build <span>↗</span></a>
+
+<canvas id="hero-canvas" aria-hidden="true"></canvas>
+<div id="cursor-glow" aria-hidden="true"></div>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<!-- ══ HEADER ══ -->
+<div id="site-header">
+  <header class="wrap header" role="banner">
+    <a class="brand" href="index.html" aria-label="SHAD TECH home">
+      <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb59a"/><stop offset="1" stop-color="#e94b1b"/></linearGradient></defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="#1a0906" stroke="#e94b1b" stroke-opacity=".5"/>
+        <path d="M33.5 13.5c-2.4-2-5.2-3-9.2-3-7.1 0-11.8 3.6-11.8 9.1 0 5.1 3.8 7.3 10.7 8.5l3 .5c3.1.5 4.5 1.2 4.5 2.7 0 1.8-2 2.8-5.5 2.8-4.2 0-7.6-1.3-10.8-4l-4.1 5.2c3.7 3.3 8.7 5.1 14.6 5.1 8.2 0 13.1-3.7 13.1-9.6 0-5.2-3.5-7.5-10.8-8.8l-3.2-.5c-3-.5-4.3-1.1-4.3-2.5 0-1.6 1.8-2.6 4.8-2.6 3.3 0 6.1.9 8.9 2.9z" fill="url(#lg)"/>
+      </svg>
+      <span>SHAD TECH</span>
+    </a>
+    <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html#work">Work</a>
+      <a href="products.html" aria-current="page" class="active">Products</a>
+      <a href="index.html#about">Studio</a>
+      <a href="index.html#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="#contact">Let's talk</a>
+    <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">Menu</button>
   </header>
+</div>
 
-  <main>
-    <section class="intro">
-      <div class="eyebrow"><span class="pulse"></span> THE SHAD TECH PRODUCT LAB</div>
-      <h1>Ideas made <span>visible.</span></h1>
-      <p class="intro-copy">Explore the products we're building, the problems they solve and a preview of the experiences taking shape.</p>
-      <div class="intro-meta"><span>03 PROJECTS</span><i></i><span>PRODUCT PREVIEWS</span><i></i><span>BUILT WITH PURPOSE</span></div>
-    </section>
+<main id="main-content">
 
-    <section class="filters" aria-label="Filter products">
-      <button class="filter active" data-filter="all">All products <span>03</span></button>
-      <button class="filter" data-filter="saas">SaaS & business</button>
-      <button class="filter" data-filter="mobile">Mobile & productivity</button>
-      <button class="filter" data-filter="concept">Concepts</button>
-    </section>
+<!-- ══ HERO ══ -->
+<section class="hero-products" id="home" aria-labelledby="products-h1">
+  <div class="hero-orbs" aria-hidden="true">
+    <div class="hero-orb hero-orb-a"></div>
+    <div class="hero-orb hero-orb-b"></div>
+  </div>
+  <div class="wrap hero-products-inner">
+    <div class="eyebrow load-reveal" data-li="0"><span class="dot"></span> Product lab · Three builds</div>
+    <h1 id="products-h1">
+      <span class="reveal-line"><span>Ideas made <em class="gradient">visible.</em></span></span>
+    </h1>
+    <p class="hero-sub load-reveal" data-li="1">Three products at different stages of development. Each one solving a real problem, built with intention.</p>
+    <div class="filter-bar load-reveal" data-li="2" role="group" aria-label="Filter products by category">
+      <button class="filter active" data-filter="all">All products</button>
+      <button class="filter" data-filter="business">Business</button>
+      <button class="filter" data-filter="productivity">Productivity</button>
+      <button class="filter" data-filter="fintech">Fintech</button>
+    </div>
+  </div>
+</section>
 
-    <section class="products" aria-label="Product demos">
-      <article class="product-card featured" data-category="saas">
-        <div class="product-copy">
-          <div class="product-topline"><span class="product-index">01 / SAAS PLATFORM</span><span class="status status-progress">IN DEVELOPMENT</span></div>
-          <div class="product-icon business-icon">B<span>O</span></div>
-          <h2>Business<span>OS</span></h2>
-          <p class="product-tagline">The operating system for growing businesses.</p>
-          <p class="product-description">A unified workspace designed to help small businesses manage customers, leads, conversations, invoices and day-to-day operations without juggling disconnected tools.</p>
-          <div class="feature-list"><span>Customer management</span><span>Lead tracking</span><span>Invoices & operations</span><span>Business insights</span></div>
-          <a class="text-link" href="mailto:shadrackmugisha2002@gmail.com?subject=BusinessOS%20product%20demo">Request a walkthrough <b>↗</b></a>
+<!-- ══ PRODUCTS GRID ══ -->
+<section class="products-section" aria-label="Products">
+  <div class="wrap">
+
+    <!-- BusinessOS -->
+    <article class="product-card reveal" data-category="business" id="businessos" aria-labelledby="bos-h">
+      <div class="product-header">
+        <div class="product-identity">
+          <span class="product-icon" aria-hidden="true">B</span>
+          <div>
+            <h2 id="bos-h" class="product-name">BusinessOS</h2>
+            <span class="product-tagline">The all-in-one workspace for SMEs</span>
+          </div>
         </div>
-        <div class="preview-wrap">
-          <div class="preview-label"><span class="live-dot"></span> PRODUCT PREVIEW <span class="preview-note">Illustrative interface</span></div>
-          <div class="browser-frame business-preview">
-            <div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><span>app.businessos.local / dashboard</span><b>•••</b></div>
-            <div class="dashboard">
-              <aside class="dash-side"><div class="mini-brand"><b>B</b> businessOS</div><div class="side-active">▦ &nbsp; Overview</div><div>♙ &nbsp; Customers</div><div>◈ &nbsp; Leads</div><div>▤ &nbsp; Invoices</div><div>⚙ &nbsp; Settings</div><div class="side-profile"><b>ST</b><span>SHAD TECH<small>Workspace</small></span></div></aside>
-              <div class="dash-main"><div class="dash-heading"><div><small>MONDAY, 09:41 AM</small><h3>Good morning 👋</h3><p>Here's what's happening in your business.</p></div><span class="avatar">ST</span></div>
-                <div class="metric-grid"><div class="metric"><small>TOTAL CUSTOMERS</small><strong>1,284</strong><em>↗ 12.8%</em></div><div class="metric"><small>OPEN LEADS</small><strong>48</strong><em>↗ 8.2%</em></div><div class="metric"><small>UNPAID INVOICES</small><strong>UGX 2.4M</strong><em class="muted">12 invoices</em></div></div>
-                <div class="dash-lower"><div class="chart-card"><div class="chart-title">Business overview <small>LAST 7 DAYS</small></div><div class="chart"><div class="chart-bars"><i style="height:34%"></i><i style="height:52%"></i><i style="height:43%"></i><i style="height:73%"></i><i style="height:61%"></i><i style="height:88%"></i><i style="height:78%"></i></div></div><div class="chart-days"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div></div><div class="activity-card"><b>Recent activity</b><p><i></i> New customer added<small>Just now</small></p><p><i></i> Invoice created<small>24 min ago</small></p><p><i></i> Lead moved to follow-up<small>1 hour ago</small></p></div></div>
-              </div>
+        <div class="product-badges">
+          <span class="badge badge-live" aria-label="Status: live">Live</span>
+          <span class="badge">Business</span>
+        </div>
+      </div>
+
+      <div class="product-body">
+        <div class="product-gallery">
+          <div class="browser-frame" role="img" aria-label="BusinessOS dashboard preview">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url">businessos.app · dashboard</div>
+            </div>
+            <div class="screenshot-area">
+              <img src="businessos-preview.png" alt="BusinessOS dashboard showing CRM pipeline, revenue metrics and customer overview" loading="lazy" class="product-screenshot">
             </div>
           </div>
-          <div class="preview-caption">A concept preview using sample workspace data — not live business records.</div>
         </div>
-      </article>
 
-      <article class="product-card reverse" data-category="mobile">
-        <div class="product-copy">
-          <div class="product-topline"><span class="product-index">02 / PRODUCTIVITY APP</span><span class="status status-progress">IN DEVELOPMENT</span></div>
-          <div class="product-icon focus-icon">F<span>•</span></div>
-          <h2>FOCUSLY</h2>
-          <p class="product-tagline">Make progress. Not pressure.</p>
-          <p class="product-description">A calm, ADHD-friendly productivity companion that turns overwhelming to-do lists into small, achievable steps — with gentle structure and encouragement instead of guilt.</p>
-          <div class="feature-list"><span>Brain dump & organise</span><span>Focus sessions</span><span>Small-step tasks</span><span>Gentle progress tracking</span></div>
-          <a class="text-link" href="mailto:shadrackmugisha2002@gmail.com?subject=FOCUSLY%20product%20demo">Explore FOCUSLY <b>↗</b></a>
-        </div>
-        <div class="preview-wrap">
-          <div class="preview-label"><span class="live-dot violet"></span> APP PREVIEW <span class="preview-note">Illustrative interface</span></div>
-          <div class="phone-stage">
-            <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><div class="phone-status"><span>9:41</span><span>●●● ▰</span></div><div class="focus-greeting">YOUR SPACE, YOUR PACE<div>MONDAY, DECEMBER 8</div></div><h3>One thing at a time.</h3><p class="phone-sub">You don't have to do it all. Just start here.</p><div class="focus-progress"><div><span>DAILY MOMENTUM</span><b>2 of 4 done</b></div><div class="progress-track"><i></i></div></div><div class="task-label">A LITTLE PROGRESS</div><div class="phone-task done"><b>✓</b><span>Drink a glass of water<small>Small wins count</small></span></div><div class="phone-task"><b>○</b><span>Review today's priorities<small>5 min · Gentle start</small></span></div><div class="phone-task"><b>○</b><span>Work on one important thing<small>25 min · Focus session</small></span></div><div class="focus-button">＋ &nbsp; Add a small task</div><div class="phone-nav"><span>⌂<small>Today</small></span><span>▤<small>Tasks</small></span><span>◷<small>Focus</small></span><span>☻<small>You</small></span></div></div></div>
-            <div class="phone-glow"></div>
+        <div class="product-info">
+          <p class="product-desc">BusinessOS brings together everything a small business needs in one place: customer relationships, invoices, sales pipeline, and operations. Built for SMEs who need clarity, not complexity.</p>
+
+          <div class="product-features">
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">📊</span><div><strong>CRM Pipeline</strong><small>Manage leads and customer relationships from first contact to repeat business.</small></div></div>
+            <div class="feature-item reveal d2"><span class="feature-icon" aria-hidden="true">🧾</span><div><strong>Invoicing</strong><small>Create, send and track invoices with payment status monitoring.</small></div></div>
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">📦</span><div><strong>Operations</strong><small>Products, services and inventory tracked in one workspace.</small></div></div>
+            <div class="feature-item reveal d2"><span class="feature-icon" aria-hidden="true">📈</span><div><strong>Revenue Overview</strong><small>Financial snapshots so you always know where your business stands.</small></div></div>
           </div>
-          <div class="preview-caption">A visual concept of the FOCUSLY experience. Sample tasks and progress.</div>
-        </div>
-      </article>
 
-      <article class="product-card" data-category="concept">
-        <div class="product-copy">
-          <div class="product-topline"><span class="product-index">03 / FINTECH CONCEPT</span><span class="status status-concept">CONCEPT</span></div>
-          <div class="product-icon genx-icon">G<span>X</span></div>
-          <h2>GenX</h2>
-          <p class="product-tagline">A clearer view of your trading world.</p>
-          <p class="product-description">A concept for a modern multi-device financial platform exploring trading tools, portfolio visibility and copy-trading experiences in one interface.</p>
-          <div class="feature-list"><span>Trading workspace concept</span><span>Portfolio overview</span><span>Copy-trading exploration</span><span>Responsive experience</span></div>
-          <a class="text-link" href="mailto:shadrackmugisha2002@gmail.com?subject=GenX%20concept">Discuss the concept <b>↗</b></a>
-        </div>
-        <div class="preview-wrap">
-          <div class="preview-label"><span class="live-dot blue"></span> CONCEPT PREVIEW <span class="preview-note">Sample values only</span></div>
-          <div class="browser-frame genx-preview">
-            <div class="browser-bar"><div class="traffic"><i></i><i></i><i></i></div><span>genx.exchange / overview</span><b>•••</b></div>
-            <div class="genx-ui"><aside class="genx-side"><div class="genx-brand">◈ GEN<span>X</span></div><div class="genx-selected">▦ &nbsp; Overview</div><div>⌁ &nbsp; Markets</div><div>◉ &nbsp; Portfolio</div><div>⟲ &nbsp; Copy trading</div><div>⚙ &nbsp; Settings</div></aside><div class="genx-main"><div class="genx-head"><div><small>PORTFOLIO OVERVIEW</small><h3>Your market workspace</h3></div><span class="demo-pill">DEMO UI</span></div><div class="balance"><small>DEMO PORTFOLIO VALUE</small><strong>$24,680.50</strong><em>+2.45% <small>illustrative</small></em></div><div class="market-chart"><div class="chart-title">Portfolio performance <small>7D</small></div><svg viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="Illustrative rising portfolio line"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#46d6a3" stop-opacity=".3"/><stop offset="1" stop-color="#46d6a3" stop-opacity="0"/></linearGradient></defs><path d="M0 122 C35 110 45 125 78 98 S125 105 158 83 S210 102 245 66 S300 88 335 59 S385 75 420 45 S470 70 505 32 S555 46 600 12 L600 150 L0 150Z" fill="url(#area)"/><path d="M0 122 C35 110 45 125 78 98 S125 105 158 83 S210 102 245 66 S300 88 335 59 S385 75 420 45 S470 70 505 32 S555 46 600 12" fill="none" stroke="#55d9aa" stroke-width="3"/></svg></div><div class="markets"><div class="chart-title">Watchlist <small>MARKET PREVIEW</small></div><div><b>BTC / USD</b><span>$67,420.00</span><em>+1.8%</em></div><div><b>ETH / USD</b><span>$3,520.40</span><em>+0.9%</em></div><div><b>EUR / USD</b><span>1.0842</span><em class="down">−0.2%</em></div></div></div></div>
+          <div class="tech-stack reveal d2">
+            <span class="stack-label">Built with</span>
+            <div class="tech-tags">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">PostgreSQL</span>
+              <span class="tech-tag">Tailwind CSS</span>
+              <span class="tech-tag">Prisma</span>
+            </div>
           </div>
-          <div class="preview-caption">Exploratory interface only. No live market feed, trading or investment returns are represented.</div>
-        </div>
-      </article>
-    </section>
 
-    <section class="closing" id="contact"><div class="closing-orb"></div><div class="eyebrow">HAVE AN IDEA?</div><h2>Let's turn your next idea<br>into <span>something real.</span></h2><p>Have a project, partnership or product question? Let's talk about what we can build together.</p><div class="contact-actions"><a class="primary-button" href="mailto:shadrackmugisha2002@gmail.com">Start a conversation ↗</a><a class="phone-link" href="tel:+256771954069">+256 771 954 069</a></div><div class="contact-extra"><a href="tel:+256771763190">+256 771 763 190</a><span>·</span><a href="mailto:shadrackmugisha2002@gmail.com">shadrackmugisha2002@gmail.com</a></div></section>
-  </main>
-  <footer><a class="brand footer-brand" href="index.html"><span class="brand-mark">S<span>✳</span></span><span>SHAD<span class="brand-light">TECH</span></span></a><span>© <span id="year"></span> SHAD TECH. Built with purpose.</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></footer>
-  <script src="products.js"></script>
+          <div class="product-links reveal d2">
+            <a href="#" class="btn btn-primary" aria-label="View BusinessOS live demo">Live demo</a>
+            <a href="https://github.com/Shad1021" class="btn btn-outline" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- FOCUSLY -->
+    <article class="product-card reveal" data-category="productivity" id="focusly" aria-labelledby="foc-h">
+      <div class="product-header">
+        <div class="product-identity">
+          <span class="product-icon" aria-hidden="true">F</span>
+          <div>
+            <h2 id="foc-h" class="product-name">FOCUSLY</h2>
+            <span class="product-tagline">Calm productivity for everyone</span>
+          </div>
+        </div>
+        <div class="product-badges">
+          <span class="badge badge-dev">In development</span>
+          <span class="badge">Productivity</span>
+        </div>
+      </div>
+
+      <div class="product-body product-body-reverse">
+        <div class="product-info">
+          <p class="product-desc">FOCUSLY is a productivity app built for people who struggle with traditional task management. No overwhelming lists, no guilt triggers — just one step at a time, at your pace.</p>
+
+          <div class="product-features">
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">🎯</span><div><strong>Gentle Task Planning</strong><small>Add tasks without anxiety. Prioritize by feel, not pressure.</small></div></div>
+            <div class="feature-item reveal d2"><span class="feature-icon" aria-hidden="true">⏱</span><div><strong>Focus Timer</strong><small>Pomodoro-style sessions tuned to feel supportive, not demanding.</small></div></div>
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">✨</span><div><strong>Progress Celebration</strong><small>Every small win counts. The app acknowledges effort, not just completion.</small></div></div>
+          </div>
+
+          <div class="tech-stack reveal d2">
+            <span class="stack-label">Built with</span>
+            <div class="tech-tags">
+              <span class="tech-tag">SwiftUI</span>
+              <span class="tech-tag">iOS 17+</span>
+              <span class="tech-tag">CloudKit</span>
+            </div>
+          </div>
+
+          <div class="product-links reveal d2">
+            <a href="#contact" class="btn btn-primary">Join the waitlist</a>
+          </div>
+        </div>
+
+        <div class="product-gallery">
+          <div class="device-mockup" role="img" aria-label="FOCUSLY app screen mockup">
+            <div class="device-screen" aria-hidden="true">
+              <div class="device-time">9:41</div>
+              <div class="device-notch"></div>
+              <div class="device-content">
+                <p class="device-greeting">Good morning.</p>
+                <small class="device-sub">One thing at a time.</small>
+                <div class="device-tasks">
+                  <div class="device-task done"><span class="device-check done-check"></span>Make the bed</div>
+                  <div class="device-task active-task"><span class="device-check"></span>Review project notes</div>
+                  <div class="device-task"><span class="device-check"></span>Send that email</div>
+                  <div class="device-task"><span class="device-check"></span>Take a break</div>
+                </div>
+                <div class="focus-timer">
+                  <div class="timer-ring">
+                    <svg viewBox="0 0 72 72" aria-hidden="true">
+                      <circle cx="36" cy="36" r="30" fill="none" stroke="rgba(233,75,27,.12)" stroke-width="4"/>
+                      <circle cx="36" cy="36" r="30" fill="none" stroke="#e94b1b" stroke-width="4" stroke-dasharray="188.4" stroke-dashoffset="47" stroke-linecap="round" transform="rotate(-90 36 36)"/>
+                    </svg>
+                    <span class="timer-label">25:00</span>
+                  </div>
+                  <small>Focus session</small>
+                </div>
+              </div>
+            </div>
+            <span class="illustrative-label" aria-hidden="true">Illustrative mockup</span>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- GenX -->
+    <article class="product-card reveal" data-category="fintech" id="genx" aria-labelledby="genx-h">
+      <div class="product-header">
+        <div class="product-identity">
+          <span class="product-icon product-icon-blue" aria-hidden="true">X</span>
+          <div>
+            <h2 id="genx-h" class="product-name">GenX</h2>
+            <span class="product-tagline">Digital asset platform concept</span>
+          </div>
+        </div>
+        <div class="product-badges">
+          <span class="badge badge-concept">Concept</span>
+          <span class="badge">Fintech</span>
+        </div>
+      </div>
+
+      <div class="product-body">
+        <div class="product-gallery">
+          <div class="browser-frame" role="img" aria-label="GenX fintech platform concept UI">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url">genx.concept · portfolio view</div>
+            </div>
+            <div class="screenshot-area genx-preview" aria-hidden="true">
+              <div class="genx-top">
+                <div class="genx-brand">GEN<span>X</span></div>
+                <div class="genx-nav-links">Overview &nbsp;·&nbsp; <span style="color:var(--amber)">Portfolio</span> &nbsp;·&nbsp; Markets &nbsp;·&nbsp; History</div>
+                <div class="genx-user">Demo &nbsp; ◦ &nbsp; Sample data</div>
+              </div>
+              <div class="genx-row">
+                <div class="genx-balance">
+                  <small>TOTAL PORTFOLIO (SAMPLE)</small>
+                  <strong>$24,680.50</strong>
+                  <div class="genx-change">↗ +4.82% this month</div>
+                </div>
+                <div class="genx-chart-box">
+                  <svg viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
+                    <defs><linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6cbaff" stop-opacity=".22"/><stop offset="1" stop-color="#6cbaff" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M0 70 L28 58 55 65 83 42 110 54 138 32 165 40 193 20 220 31 248 14 276 25 320 10 V90 H0Z" fill="url(#ga2)"/>
+                    <path d="M0 70 L28 58 55 65 83 42 110 54 138 32 165 40 193 20 220 31 248 14 276 25 320 10" fill="none" stroke="#6cbaff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="genx-coins">
+                <div class="genx-coin"><b>BTC / USD</b><small>Market data · sample</small></div>
+                <div class="genx-coin"><b>ETH / USD</b><small>Market data · sample</small></div>
+                <div class="genx-coin"><b>Copy trading</b><small>Concept module</small></div>
+                <div class="genx-coin"><b>Analytics</b><small>Performance module</small></div>
+              </div>
+              <span class="preview-caption">Illustrative concept · sample values only</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-info">
+          <p class="product-desc">GenX is a fintech product concept exploring what an accessible, well-designed digital asset platform might look like for African retail investors. This is a UI and product concept — not a live exchange or financial service.</p>
+
+          <div class="product-features">
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">📊</span><div><strong>Portfolio Overview</strong><small>Clear summary of positions, gains, and overall performance.</small></div></div>
+            <div class="feature-item reveal d2"><span class="feature-icon" aria-hidden="true">📉</span><div><strong>Live Charts</strong><small>Price charts and market data visualized clearly for retail investors.</small></div></div>
+            <div class="feature-item reveal d1"><span class="feature-icon" aria-hidden="true">🤝</span><div><strong>Copy Trading</strong><small>Follow experienced traders as a concept module for future development.</small></div></div>
+          </div>
+
+          <div class="tech-stack reveal d2">
+            <span class="stack-label">Planned stack</span>
+            <div class="tech-tags">
+              <span class="tech-tag">React</span>
+              <span class="tech-tag">Node.js</span>
+              <span class="tech-tag">WebSockets</span>
+              <span class="tech-tag">Chart.js</span>
+            </div>
+          </div>
+
+          <div class="product-links reveal d2">
+            <a href="#contact" class="btn btn-primary">Get notified</a>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section-contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <div class="eyebrow">Have an idea or a challenge?</div>
+        <h2 id="contact-h">Let's build something that matters.</h2>
+        <p>Open to collaborations, project conversations, feedback and early product testing.</p>
+        <div class="contact-details">
+          <a href="mailto:shadrackmugisha2002@gmail.com">✉&nbsp;&nbsp;shadrackmugisha2002@gmail.com</a>
+          <a href="tel:+256771954069">☎&nbsp;&nbsp;+256 771 954 069</a>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="mailto:shadrackmugisha2002@gmail.com">Email SHAD TECH</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer-bar" role="contentinfo">
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> SHAD TECH · Built with purpose in Uganda.</span>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="https://github.com/Shad1021" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" id="scroll-top" aria-label="Back to top">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 12V4M4 7l4-4 4 4"/></svg>
+</button>
+
+<script src="products.js"></script>
+<script>
+/* ═══════════════════════════════════════
+   CANVAS PARTICLE NETWORK
+═══════════════════════════════════════ */
+!function(){
+  const canvas=document.getElementById('hero-canvas');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  let W,H,pts=[],mouse={x:-9999,y:-9999},raf;
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  function mkPt(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.2+.4,a:Math.random()*.16+.04}}
+  function reset(){resize();const n=window.innerWidth<768?55:110;pts=Array.from({length:n},mkPt)}
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<145){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(255,255,255,${(1-d/145)*.065})`;ctx.lineWidth=.9;ctx.stroke()}}
+    pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx=-p.vx;if(p.y<0||p.y>H)p.vy=-p.vy;const md=Math.hypot(p.x-mouse.x,p.y-mouse.y),boost=md<160?(1-md/160)*.45:0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${Math.min(.42,p.a+boost)})`;ctx.fill();if(boost>.12){ctx.beginPath();ctx.arc(p.x,p.y,p.r*3.5,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${boost*.07})`;ctx.fill()}});
+    raf=requestAnimationFrame(tick);
+  }
+  const heroEl=document.getElementById('home');
+  window.addEventListener('scroll',()=>{const heroH=(heroEl?.offsetHeight||400)+80;canvas.style.opacity=Math.max(0,1-window.scrollY/heroH*1.4)},{passive:true});
+  document.addEventListener('mousemove',e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+  document.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-9999});
+  window.addEventListener('resize',reset,{passive:true});
+  document.addEventListener('visibilitychange',()=>document.hidden?cancelAnimationFrame(raf):tick());
+  reset();tick();
+}();
+
+/* ═══════════════════════════════════════
+   LOAD SEQUENCE
+═══════════════════════════════════════ */
+!function(){
+  const header=document.getElementById('site-header');
+  const h1=document.getElementById('products-h1');
+  const loadEls=[...document.querySelectorAll('.load-reveal')].sort((a,b)=>+(a.dataset.li||0)-(+(b.dataset.li||0)));
+  setTimeout(()=>header?.classList.add('nav-entered'),80);
+  setTimeout(()=>h1?.classList.add('entered'),160);
+  loadEls.forEach(el=>setTimeout(()=>el.classList.add('entered'),340+(+(el.dataset.li||0))*140));
+}();
+
+/* ═══════════════════════════════════════
+   SCROLL
+═══════════════════════════════════════ */
+const siteHeader=document.getElementById('site-header');
+const scrollTopBtn=document.getElementById('scroll-top');
+const progressBar=document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY,max=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  siteHeader.classList.toggle('scrolled',y>10);
+  siteHeader.classList.toggle('shrunk',y>60);
+  scrollTopBtn.classList.toggle('visible',y>400);
+  progressBar.style.width=max>0?(y/max*100)+'%':'0%';
+},{passive:true});
+scrollTopBtn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ═══════════════════════════════════════
+   CURSOR GLOW
+═══════════════════════════════════════ */
+const glow=document.getElementById('cursor-glow');
+document.addEventListener('mousemove',e=>{glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+
+/* ═══════════════════════════════════════
+   SCROLL REVEALS
+═══════════════════════════════════════ */
+const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('visible');revObs.unobserve(e.target)})},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal,.reveal-left').forEach(el=>{if(!el.classList.contains('visible'))revObs.observe(el)});
+
+/* ═══════════════════════════════════════
+   MOBILE NAV
+═══════════════════════════════════════ */
+const menuBtn=document.getElementById('menu-btn');
+const mainNav=document.getElementById('main-nav');
+menuBtn?.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open))});
+mainNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
+</script>
 </body>
 </html>

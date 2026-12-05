@@ -1,0 +1,1821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — SHAD TECH</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080705;
+  --bg2:#0d0b08;
+  --surface:rgba(240,160,48,.04);
+  --surface2:rgba(240,160,48,.08);
+  --line:rgba(240,160,48,.12);
+  --line2:rgba(255,255,255,.06);
+  --white:#fdf8ed;
+  --muted:#7a6c55;
+  --muted2:#9e8c71;
+  --amber:#f0a030;
+  --amber-soft:rgba(240,160,48,.15);
+  --amber-glow:rgba(240,160,48,.08);
+  --red:#e05252;
+  --green:#52c47a;
+  --blue:#5b9cf0;
+  --sidebar:200px;
+  --nav-h:56px;
+  --nav-h-sm:44px;
+  --radius:10px;
+  --mono:'JetBrains Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6;overflow-x:hidden;min-height:100vh}
+
+/* ── CURSOR GLOW ── */
+#cursor-glow{
+  position:fixed;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,160,48,.06) 0%,transparent 70%);
+  pointer-events:none;z-index:0;transform:translate(-50%,-50%);
+  transition:left .12s ease,top .12s ease;will-change:transform
+}
+
+/* ── NOISE LAYER ── */
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.1'/%3E%3C/svg%3E")
+}
+
+/* ══════════════════════════════════════════
+   LOGIN SCREEN
+══════════════════════════════════════════ */
+#login-screen{
+  position:fixed;inset:0;z-index:999;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(240,160,48,.09),transparent 55%),var(--bg)
+}
+.login-box{
+  width:min(400px,calc(100% - 40px));
+  border:1px solid var(--line);border-radius:18px;padding:40px;
+  background:rgba(255,255,255,.018);backdrop-filter:blur(20px);
+  box-shadow:0 32px 80px rgba(0,0,0,.5)
+}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:32px}
+.login-logo svg{width:32px;height:32px}
+.login-logo span{font:700 15px 'Syne',sans-serif;letter-spacing:.12em}
+.login-box h2{font:700 22px 'Syne',sans-serif;margin:0 0 6px;letter-spacing:-.02em}
+.login-box p{color:var(--muted2);font-size:13px;margin:0 0 28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--muted2);margin-bottom:7px;text-transform:uppercase}
+.field input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:8px;padding:11px 14px;color:var(--white);font:inherit;font-size:14px;
+  outline:none;transition:border-color .2s,background .2s
+}
+.field input:focus{border-color:rgba(240,160,48,.4);background:rgba(240,160,48,.04)}
+.login-err{font-size:12px;color:var(--red);margin-top:-8px;margin-bottom:12px;display:none}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 20px;border-radius:8px;font:700 13px 'Plus Jakarta Sans',sans-serif;
+  cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,opacity .2s;
+  border:none;outline:none;text-decoration:none
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--amber);color:#08070500}
+.btn-primary{background:var(--amber);color:#0a0804;box-shadow:0 4px 20px rgba(240,160,48,.22)}
+.btn-primary:hover{box-shadow:0 8px 28px rgba(240,160,48,.32)}
+.btn-sm{padding:7px 14px;font-size:12px}
+.btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line2);color:var(--white)}
+.btn-ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
+.btn-danger{background:rgba(224,82,82,.12);border:1px solid rgba(224,82,82,.22);color:var(--red)}
+.btn-danger:hover{background:rgba(224,82,82,.2)}
+.btn-full{width:100%}
+
+/* ══════════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════════ */
+#app{display:none;min-height:100vh;position:relative;z-index:1}
+#app.visible{display:flex;flex-direction:column}
+
+/* ── TOP NAV ── */
+.top-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:var(--nav-h);
+  display:flex;align-items:center;gap:0;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,7,5,.88);backdrop-filter:blur(20px);
+  transition:height .3s cubic-bezier(.4,0,.2,1),background .3s
+}
+.top-nav.shrunk{
+  height:var(--nav-h-sm);
+  background:rgba(8,7,5,.96);
+  border-bottom-color:rgba(240,160,48,.18)
+}
+.nav-brand{
+  display:flex;align-items:center;gap:9px;padding:0 20px;
+  width:var(--sidebar);flex-shrink:0;border-right:1px solid var(--line);
+  height:100%
+}
+.nav-brand svg{width:28px;height:28px;transition:transform .3s}
+.top-nav.shrunk .nav-brand svg{transform:scale(.85)}
+.nav-brand-text{font:700 13px 'Syne',sans-serif;letter-spacing:.1em}
+.nav-brand-sub{font-size:9px;color:var(--muted);display:block;letter-spacing:.12em;text-transform:uppercase;margin-top:1px}
+.nav-middle{flex:1;display:flex;align-items:center;padding:0 24px;gap:4px}
+.nav-tab{
+  display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:7px;
+  font:500 12px 'Plus Jakarta Sans',sans-serif;color:var(--muted2);
+  cursor:pointer;transition:background .2s,color .2s;border:none;background:transparent
+}
+.nav-tab:hover{background:var(--surface);color:var(--white)}
+.nav-tab.active{background:var(--amber-soft);color:var(--amber)}
+.nav-tab svg{width:14px;height:14px;flex-shrink:0}
+.nav-actions{display:flex;align-items:center;gap:10px;padding:0 20px}
+.nav-pill{
+  font:500 11px 'Syne',sans-serif;letter-spacing:.08em;
+  background:rgba(82,196,122,.1);border:1px solid rgba(82,196,122,.2);
+  color:var(--green);border-radius:20px;padding:4px 10px;
+  display:flex;align-items:center;gap:5px
+}
+.nav-pill::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green);animation:blink 2s infinite}
+.nav-avatar{
+  width:30px;height:30px;border-radius:8px;background:var(--amber-soft);
+  border:1px solid rgba(240,160,48,.3);display:grid;place-items:center;
+  font:700 11px 'Syne',sans-serif;color:var(--amber);cursor:pointer;
+  transition:background .2s
+}
+.nav-avatar:hover{background:var(--surface2)}
+
+/* ── BODY LAYOUT ── */
+.app-body{
+  display:flex;flex:1;padding-top:var(--nav-h);
+  transition:padding-top .3s
+}
+.app-body.shrunk{padding-top:var(--nav-h-sm)}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  border-right:1px solid var(--line);
+  padding:20px 0;position:fixed;top:var(--nav-h);
+  bottom:0;overflow-y:auto;z-index:50;
+  background:rgba(8,7,5,.7);backdrop-filter:blur(10px);
+  transition:top .3s
+}
+.sidebar.shrunk{top:var(--nav-h-sm)}
+.sidebar-section{padding:0 12px;margin-bottom:4px}
+.sidebar-label{
+  font:600 9px 'Syne',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);padding:0 8px;margin-bottom:6px;display:block
+}
+.sidebar-link{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:8px;
+  font:500 12px 'Plus Jakarta Sans',sans-serif;color:var(--muted2);
+  cursor:pointer;transition:background .18s,color .18s;border:none;background:transparent;
+  width:100%;text-align:left;text-decoration:none
+}
+.sidebar-link:hover{background:var(--surface);color:var(--white)}
+.sidebar-link.active{background:var(--amber-soft);color:var(--amber)}
+.sidebar-link svg{width:14px;height:14px;flex-shrink:0;opacity:.7}
+.sidebar-link.active svg{opacity:1}
+.sidebar-divider{height:1px;background:var(--line);margin:12px 12px}
+.sidebar-count{
+  margin-left:auto;font-size:9px;background:rgba(255,255,255,.07);
+  border-radius:4px;padding:2px 6px;font-family:var(--mono)
+}
+.sidebar-link.active .sidebar-count{background:rgba(240,160,48,.18);color:var(--amber)}
+
+/* ── MAIN CONTENT ── */
+.main-content{
+  flex:1;margin-left:var(--sidebar);
+  min-height:calc(100vh - var(--nav-h));
+  padding:28px 32px
+}
+
+/* ══════════════════════════════════════════
+   PAGE SECTIONS
+══════════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block}
+
+/* ── PAGE HEADER ── */
+.page-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  margin-bottom:28px;gap:16px
+}
+.page-header-left h1{
+  font:700 24px 'Syne',sans-serif;letter-spacing:-.03em;margin:0 0 4px
+}
+.page-header-left p{color:var(--muted2);font-size:13px;margin:0}
+.breadcrumb{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:var(--muted);margin-bottom:8px;font-family:var(--mono)
+}
+.breadcrumb span{color:var(--amber)}
+
+/* ── STAT TILES ── */
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.stat-tile{
+  border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;
+  background:var(--surface);position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s,background .2s;cursor:default
+}
+.stat-tile::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse at 100% 0%,var(--amber-glow),transparent 60%);
+  pointer-events:none
+}
+.stat-tile:hover{transform:translateY(-3px);border-color:rgba(240,160,48,.28);background:var(--surface2)}
+.stat-tile-label{font:600 9px 'Syne',sans-serif;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.stat-tile-value{font:700 28px 'Syne',sans-serif;letter-spacing:-.04em;margin-bottom:6px}
+.stat-tile-sub{font-size:11px;color:var(--muted2)}
+.stat-tile-icon{
+  position:absolute;right:14px;top:14px;width:28px;height:28px;
+  border-radius:7px;background:var(--amber-soft);border:1px solid rgba(240,160,48,.18);
+  display:grid;place-items:center;color:var(--amber)
+}
+.stat-tile-icon svg{width:14px;height:14px}
+
+/* ── DIVIDER ── */
+.section-divider{
+  display:flex;align-items:center;gap:14px;margin:24px 0;
+}
+.section-divider::before,.section-divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,var(--line) 40%,var(--line) 60%,transparent)
+}
+.section-divider span{
+  font:600 9px 'Syne',sans-serif;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);white-space:nowrap;padding:4px 10px;
+  border:1px solid var(--line);border-radius:20px;
+}
+
+/* ── PROJECT LIST ── */
+.project-toolbar{
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.search-wrap{
+  flex:1;max-width:280px;position:relative
+}
+.search-wrap svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:13px;height:13px;color:var(--muted);pointer-events:none
+}
+.search-input{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:8px;padding:9px 12px 9px 32px;color:var(--white);
+  font:inherit;font-size:12px;outline:none;transition:border-color .2s,background .2s
+}
+.search-input:focus{border-color:rgba(240,160,48,.3);background:rgba(240,160,48,.03)}
+.search-input::placeholder{color:var(--muted)}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  font:500 11px 'Plus Jakarta Sans',sans-serif;padding:5px 11px;
+  border-radius:20px;border:1px solid var(--line2);color:var(--muted2);
+  cursor:pointer;transition:all .2s;background:transparent
+}
+.chip:hover{border-color:rgba(240,160,48,.3);color:var(--white)}
+.chip.active{background:var(--amber-soft);border-color:rgba(240,160,48,.4);color:var(--amber)}
+
+/* ── PROJECT TABLE ── */
+.proj-table{
+  border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;background:var(--surface)
+}
+.proj-table-head{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr 120px;
+  padding:11px 18px;border-bottom:1px solid var(--line);
+  font:600 10px 'Syne',sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase
+}
+.proj-row{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr 120px;
+  padding:14px 18px;border-bottom:1px solid rgba(240,160,48,.06);
+  align-items:center;transition:background .15s;cursor:default
+}
+.proj-row:last-child{border-bottom:none}
+.proj-row:hover{background:rgba(255,255,255,.025)}
+.proj-name{display:flex;align-items:center;gap:11px}
+.proj-icon{
+  width:32px;height:32px;border-radius:8px;
+  background:var(--amber-soft);border:1px solid rgba(240,160,48,.22);
+  display:grid;place-items:center;font:700 13px 'Syne',sans-serif;
+  color:var(--amber);flex-shrink:0
+}
+.proj-title{font:600 14px 'Plus Jakarta Sans',sans-serif}
+.proj-id{font:400 10px var(--mono);color:var(--muted);display:block;margin-top:1px}
+.status-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font:600 10px 'Syne',sans-serif;letter-spacing:.06em;
+  padding:4px 9px;border-radius:20px
+}
+.status-live{background:rgba(82,196,122,.1);border:1px solid rgba(82,196,122,.22);color:var(--green)}
+.status-dev{background:rgba(240,160,48,.1);border:1px solid rgba(240,160,48,.22);color:var(--amber)}
+.status-concept{background:rgba(91,156,240,.1);border:1px solid rgba(91,156,240,.22);color:var(--blue)}
+.status-badge-dot{width:5px;height:5px;border-radius:50%;background:currentColor;animation:blink 2s infinite}
+.proj-meta{font-size:12px;color:var(--muted2)}
+.proj-media-count{
+  display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted2)
+}
+.proj-media-count svg{width:12px;height:12px}
+.row-actions{display:flex;gap:6px;justify-content:flex-end}
+.icon-btn{
+  width:30px;height:30px;border-radius:7px;border:1px solid var(--line2);
+  background:transparent;cursor:pointer;display:grid;place-items:center;
+  color:var(--muted2);transition:all .18s
+}
+.icon-btn:hover{background:var(--surface2);border-color:var(--line);color:var(--white)}
+.icon-btn.danger:hover{background:rgba(224,82,82,.12);border-color:rgba(224,82,82,.3);color:var(--red)}
+.icon-btn svg{width:13px;height:13px}
+
+/* ── EMPTY STATE ── */
+.empty-state{
+  text-align:center;padding:60px 20px;
+  border:1px dashed rgba(240,160,48,.15);
+  border-radius:var(--radius);
+}
+.empty-state svg{width:36px;height:36px;color:var(--muted);margin-bottom:14px;opacity:.5}
+.empty-state h3{font:600 15px 'Syne',sans-serif;margin:0 0 6px}
+.empty-state p{font-size:13px;color:var(--muted2);margin:0 0 20px}
+
+/* ══════════════════════════════════════════
+   MODAL / DRAWER
+══════════════════════════════════════════ */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(6px);
+  display:none;align-items:flex-start;justify-content:flex-end
+}
+.modal-backdrop.open{display:flex}
+.drawer{
+  width:min(600px,100%);height:100vh;overflow-y:auto;
+  background:var(--bg2);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)
+}
+.modal-backdrop.open .drawer{transform:translateX(0)}
+.drawer-header{
+  padding:20px 24px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--bg2);z-index:10
+}
+.drawer-title{font:700 16px 'Syne',sans-serif;letter-spacing:-.02em}
+.drawer-close{
+  width:32px;height:32px;border-radius:8px;border:1px solid var(--line2);
+  background:transparent;cursor:pointer;display:grid;place-items:center;
+  color:var(--muted2);transition:all .18s;font-size:16px
+}
+.drawer-close:hover{background:var(--surface);color:var(--white)}
+.drawer-body{padding:24px;flex:1}
+.drawer-footer{
+  padding:16px 24px;border-top:1px solid var(--line);
+  display:flex;gap:10px;justify-content:flex-end;
+  position:sticky;bottom:0;background:var(--bg2)
+}
+
+/* ── FORM STYLES ── */
+.form-section{margin-bottom:24px}
+.form-section-title{
+  font:600 10px 'Syne',sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:14px;display:flex;align-items:center;gap:8px
+}
+.form-section-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;font-size:11px;font-weight:600;letter-spacing:.07em;
+  color:var(--muted2);margin-bottom:7px;text-transform:uppercase
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:8px;padding:10px 13px;color:var(--white);font:inherit;font-size:13px;
+  outline:none;transition:border-color .2s,background .2s;resize:vertical
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:rgba(240,160,48,.4);background:rgba(240,160,48,.03)
+}
+.form-group select option{background:var(--bg2)}
+.form-group textarea{min-height:90px;line-height:1.6}
+.char-count{font-size:10px;color:var(--muted);float:right;margin-top:4px;font-family:var(--mono)}
+.tags-input-wrap{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  background:rgba(255,255,255,.04);border:1px solid var(--line2);
+  border-radius:8px;padding:8px 10px;cursor:text;min-height:42px;
+  transition:border-color .2s
+}
+.tags-input-wrap:focus-within{border-color:rgba(240,160,48,.4);background:rgba(240,160,48,.03)}
+.tag-pill{
+  display:flex;align-items:center;gap:5px;background:var(--amber-soft);
+  border:1px solid rgba(240,160,48,.25);border-radius:5px;
+  font-size:11px;color:var(--amber);padding:3px 7px
+}
+.tag-pill button{
+  background:none;border:none;cursor:pointer;color:var(--amber);
+  opacity:.6;padding:0;line-height:1;font-size:13px;display:flex
+}
+.tag-pill button:hover{opacity:1}
+.tags-input{
+  border:none;background:transparent;color:var(--white);
+  font:inherit;font-size:12px;outline:none;min-width:80px;flex:1;padding:0
+}
+.tags-hint{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* ── SCREENSHOT ZONE ── */
+.screenshot-zone{
+  border:1px dashed rgba(240,160,48,.22);border-radius:10px;
+  padding:24px;text-align:center;cursor:pointer;
+  transition:border-color .2s,background .2s;position:relative
+}
+.screenshot-zone:hover,.screenshot-zone.drag-over{
+  border-color:rgba(240,160,48,.5);background:rgba(240,160,48,.04)
+}
+.screenshot-zone input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%
+}
+.screenshot-zone svg{width:28px;height:28px;color:var(--muted);margin-bottom:9px}
+.screenshot-zone p{margin:0;font-size:12px;color:var(--muted2)}
+.screenshot-zone small{font-size:11px;color:var(--muted)}
+.screenshot-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.screenshot-thumb{
+  position:relative;border-radius:8px;overflow:hidden;
+  border:1px solid var(--line);aspect-ratio:16/10;background:rgba(255,255,255,.04)
+}
+.screenshot-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.screenshot-thumb-remove{
+  position:absolute;top:5px;right:5px;width:22px;height:22px;border-radius:5px;
+  background:rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.1);
+  cursor:pointer;display:grid;place-items:center;color:var(--white);
+  opacity:0;transition:opacity .15s;font-size:13px
+}
+.screenshot-thumb:hover .screenshot-thumb-remove{opacity:1}
+.screenshot-thumb-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7),transparent);
+  padding:16px 7px 5px;font-size:9px;color:rgba(255,255,255,.7);
+  font-family:var(--mono);letter-spacing:.04em
+}
+
+/* ── URL INPUT ── */
+.url-row{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.url-row input{flex:1;margin:0}
+.url-preview{
+  display:flex;align-items:center;gap:8px;padding:9px 12px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line2);
+  border-radius:8px;font-size:12px;color:var(--muted2)
+}
+.url-preview a{color:var(--amber);word-break:break-all;font-size:12px;transition:opacity .15s}
+.url-preview a:hover{opacity:.7}
+.url-preview svg{width:13px;height:13px;flex-shrink:0;color:var(--muted)}
+
+/* ══════════════════════════════════════════
+   MEDIA PAGE
+══════════════════════════════════════════ */
+.media-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px
+}
+.media-card{
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  background:var(--surface);transition:border-color .2s,transform .2s;
+  group:true
+}
+.media-card:hover{transform:translateY(-3px);border-color:rgba(240,160,48,.28)}
+.media-thumb{
+  aspect-ratio:16/10;overflow:hidden;background:var(--bg2);position:relative
+}
+.media-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.media-card:hover .media-thumb img{transform:scale(1.04)}
+.media-card-info{padding:12px 14px}
+.media-card-title{font:600 12px 'Syne',sans-serif;margin:0 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.media-card-meta{font-size:11px;color:var(--muted2)}
+.media-card-actions{display:flex;gap:6px;padding:0 14px 12px}
+
+/* ══════════════════════════════════════════
+   EXPORT PANEL
+══════════════════════════════════════════ */
+.export-box{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);overflow:hidden
+}
+.export-box-header{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between
+}
+.export-box-title{font:600 13px 'Syne',sans-serif}
+.export-code{
+  font-family:var(--mono);font-size:11px;line-height:1.65;
+  padding:16px 18px;color:var(--muted2);max-height:300px;overflow-y:auto;
+  white-space:pre-wrap;word-break:break-all
+}
+.export-code .key{color:var(--amber)}
+.export-code .str{color:var(--green)}
+.export-code .num{color:var(--blue)}
+
+/* ══════════════════════════════════════════
+   FLOATING ACTION BUTTON
+══════════════════════════════════════════ */
+.fab{
+  position:fixed;bottom:28px;right:28px;z-index:150;
+  display:flex;flex-direction:column;align-items:flex-end;gap:10px
+}
+.fab-main{
+  width:50px;height:50px;border-radius:14px;
+  background:var(--amber);border:none;cursor:pointer;
+  display:grid;place-items:center;
+  box-shadow:0 6px 24px rgba(240,160,48,.35);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s;
+  color:#0a0804
+}
+.fab-main:hover{transform:scale(1.08) translateY(-2px);box-shadow:0 10px 32px rgba(240,160,48,.5)}
+.fab-main svg{width:20px;height:20px;transition:transform .3s}
+.fab.open .fab-main svg{transform:rotate(45deg)}
+.fab-menu{
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .2s,transform .25s cubic-bezier(.4,0,.2,1)
+}
+.fab.open .fab-menu{opacity:1;pointer-events:all;transform:translateY(0)}
+.fab-action{
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+}
+.fab-action-label{
+  font:600 11px 'Syne',sans-serif;letter-spacing:.06em;
+  background:rgba(8,7,5,.92);backdrop-filter:blur(10px);
+  border:1px solid var(--line);padding:6px 12px;border-radius:7px;
+  white-space:nowrap;color:var(--white)
+}
+.fab-action-btn{
+  width:38px;height:38px;border-radius:10px;border:1px solid var(--line);
+  background:rgba(8,7,5,.92);backdrop-filter:blur(10px);
+  cursor:pointer;display:grid;place-items:center;
+  color:var(--white);transition:background .18s,border-color .18s
+}
+.fab-action-btn:hover{background:var(--surface2);border-color:rgba(240,160,48,.3)}
+.fab-action-btn svg{width:15px;height:15px}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+#toast-container{
+  position:fixed;top:70px;right:20px;z-index:500;
+  display:flex;flex-direction:column;gap:8px;pointer-events:none
+}
+.toast{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(20,16,10,.96);border:1px solid var(--line);
+  border-radius:9px;padding:12px 16px;min-width:260px;max-width:340px;
+  pointer-events:all;box-shadow:0 8px 28px rgba(0,0,0,.4);
+  animation:toast-in .25s cubic-bezier(.4,0,.2,1)
+}
+.toast.out{animation:toast-out .2s cubic-bezier(.4,0,.2,1) forwards}
+.toast-icon{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;flex-shrink:0}
+.toast-icon.success{background:rgba(82,196,122,.15);color:var(--green)}
+.toast-icon.error{background:rgba(224,82,82,.15);color:var(--red)}
+.toast-icon.info{background:rgba(240,160,48,.15);color:var(--amber)}
+.toast-icon svg{width:12px;height:12px}
+.toast-text{font-size:12px;line-height:1.4;flex:1}
+.toast-text strong{display:block;font-weight:600;font-size:12px;margin-bottom:1px}
+.toast-text span{color:var(--muted2);font-size:11px}
+.toast-close{background:none;border:none;cursor:pointer;color:var(--muted);font-size:16px;padding:0;line-height:1}
+.toast-close:hover{color:var(--white)}
+
+@keyframes toast-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateX(16px)}}
+
+/* ══════════════════════════════════════════
+   CONFIRM DIALOG
+══════════════════════════════════════════ */
+.confirm-modal{
+  position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center
+}
+.confirm-modal.open{display:flex}
+.confirm-box{
+  width:min(380px,calc(100% - 32px));
+  border:1px solid var(--line);border-radius:14px;padding:28px;
+  background:var(--bg2);box-shadow:0 24px 60px rgba(0,0,0,.5)
+}
+.confirm-box h3{font:700 17px 'Syne',sans-serif;margin:0 0 8px}
+.confirm-box p{color:var(--muted2);font-size:13px;margin:0 0 24px;line-height:1.6}
+.confirm-actions{display:flex;gap:10px;justify-content:flex-end}
+
+/* ══════════════════════════════════════════
+   SETTINGS / EXPORT PAGE
+══════════════════════════════════════════ */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.settings-card{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);overflow:hidden
+}
+.settings-card-header{
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:10px
+}
+.settings-card-icon{
+  width:28px;height:28px;border-radius:7px;background:var(--amber-soft);
+  border:1px solid rgba(240,160,48,.22);display:grid;place-items:center;
+  color:var(--amber);flex-shrink:0
+}
+.settings-card-icon svg{width:14px;height:14px}
+.settings-card-title{font:600 13px 'Syne',sans-serif}
+.settings-card-body{padding:16px 18px}
+.info-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px
+}
+.info-row:last-child{border-bottom:none}
+.info-row-label{color:var(--muted2)}
+.info-row-value{font-family:var(--mono);font-size:11px;color:var(--white)}
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+.mt-auto{margin-top:auto}
+.flex{display:flex}
+.items-center{align-items:center}
+.gap-8{gap:8px}
+.w-full{width:100%}
+.text-muted{color:var(--muted2)}
+.text-amber{color:var(--amber)}
+.text-mono{font-family:var(--mono)}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+@keyframes blink{50%{opacity:.3}}
+
+/* ══════════════════════════════════════════
+   SCROLLBAR
+══════════════════════════════════════════ */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(240,160,48,.18);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(240,160,48,.32)}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:900px){
+  :root{--sidebar:0px}
+  .sidebar{display:none}
+  .main-content{margin-left:0;padding:20px 16px}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .settings-grid{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .proj-table-head,.proj-row{grid-template-columns:2fr 1fr 100px}
+  .col-category,.col-media{display:none}
+  .form-row{grid-template-columns:1fr}
+  .screenshot-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- cursor glow -->
+<div id="cursor-glow"></div>
+
+<!-- ══ LOGIN ══ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <svg viewBox="0 0 48 48" role="img" aria-label="SHAD TECH">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5c566"/><stop offset="1" stop-color="#d4820a"/></linearGradient></defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="#1a1004" stroke="#c0821a" stroke-opacity=".5"/>
+        <path d="M33.5 13.5c-2.4-2-5.2-3-9.2-3-7.1 0-11.8 3.6-11.8 9.1 0 5.1 3.8 7.3 10.7 8.5l3 .5c3.1.5 4.5 1.2 4.5 2.7 0 1.8-2 2.8-5.5 2.8-4.2 0-7.6-1.3-10.8-4l-4.1 5.2c3.7 3.3 8.7 5.1 14.6 5.1 8.2 0 13.1-3.7 13.1-9.6 0-5.2-3.5-7.5-10.8-8.8l-3.2-.5c-3-.5-4.3-1.1-4.3-2.5 0-1.6 1.8-2.6 4.8-2.6 3.3 0 6.1.9 8.9 2.9z" fill="url(#lg)"/>
+      </svg>
+      <span>SHAD TECH</span>
+    </div>
+    <h2>Admin panel</h2>
+    <p>Manage projects, media and site content.</p>
+    <div class="field">
+      <label for="pwd-input">Password</label>
+      <input type="password" id="pwd-input" placeholder="Enter admin password" autocomplete="current-password">
+    </div>
+    <p class="login-err" id="login-err">Incorrect password. Try again.</p>
+    <button class="btn btn-primary btn-full" id="login-btn">Sign in →</button>
+    <p style="font-size:11px;color:var(--muted);margin:16px 0 0;text-align:center">Default: <span style="font-family:var(--mono);color:var(--muted2)">shadtech</span></p>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="app">
+
+  <!-- TOP NAV -->
+  <nav class="top-nav" id="top-nav">
+    <div class="nav-brand">
+      <svg viewBox="0 0 48 48" width="28" height="28">
+        <defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5c566"/><stop offset="1" stop-color="#d4820a"/></linearGradient></defs>
+        <rect x="1" y="1" width="46" height="46" rx="13" fill="#1a1004" stroke="#c0821a" stroke-opacity=".5"/>
+        <path d="M33.5 13.5c-2.4-2-5.2-3-9.2-3-7.1 0-11.8 3.6-11.8 9.1 0 5.1 3.8 7.3 10.7 8.5l3 .5c3.1.5 4.5 1.2 4.5 2.7 0 1.8-2 2.8-5.5 2.8-4.2 0-7.6-1.3-10.8-4l-4.1 5.2c3.7 3.3 8.7 5.1 14.6 5.1 8.2 0 13.1-3.7 13.1-9.6 0-5.2-3.5-7.5-10.8-8.8l-3.2-.5c-3-.5-4.3-1.1-4.3-2.5 0-1.6 1.8-2.6 4.8-2.6 3.3 0 6.1.9 8.9 2.9z" fill="url(#lg2)"/>
+      </svg>
+      <div>
+        <span class="nav-brand-text">SHAD TECH</span>
+        <span class="nav-brand-sub">Admin</span>
+      </div>
+    </div>
+    <div class="nav-middle">
+      <button class="nav-tab active" data-page="dashboard">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.5"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-tab" data-page="projects">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h12M2 8h9M2 11.5h6"/></svg>
+        Projects
+      </button>
+      <button class="nav-tab" data-page="media">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="10" rx="2"/><path d="M5 14h6"/><path d="M8 12v2"/></svg>
+        Media
+      </button>
+      <button class="nav-tab" data-page="export">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3-3 3 3 3-3"/><path d="M3 11v2h10v-2"/></svg>
+        Export
+      </button>
+    </div>
+    <div class="nav-actions">
+      <span class="nav-pill">Live</span>
+      <div class="nav-avatar" title="SHAD TECH Admin">ST</div>
+    </div>
+  </nav>
+
+  <div class="app-body" id="app-body">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <span class="sidebar-label">Overview</span>
+        <button class="sidebar-link active" data-page="dashboard">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1.5"/><rect x="9" y="2" width="5" height="5" rx="1.5"/><rect x="2" y="9" width="5" height="5" rx="1.5"/><rect x="9" y="9" width="5" height="5" rx="1.5"/></svg>
+          Dashboard
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <span class="sidebar-label">Content</span>
+        <button class="sidebar-link" data-page="projects">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h12M2 8h9M2 11.5h6"/></svg>
+          Projects
+          <span class="sidebar-count" id="sidebar-proj-count">0</span>
+        </button>
+        <button class="sidebar-link" data-page="media">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="10" rx="2"/><path d="M5 14h6M8 12v2"/></svg>
+          Media
+          <span class="sidebar-count" id="sidebar-media-count">0</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <span class="sidebar-label">Tools</span>
+        <button class="sidebar-link" data-page="export">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3-3 3 3 3-3"/><path d="M3 11v2h10v-2"/></svg>
+          Export
+        </button>
+        <a class="sidebar-link" href="index.html" target="_blank">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3H3v10h10V9M9 2h5v5M14 2l-7 7"/></svg>
+          View site
+        </a>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <button class="sidebar-link" id="logout-btn" style="color:var(--red)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2H3v12h3M10 11l3-3-3-3M13 8H6"/></svg>
+          Sign out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- ═══ DASHBOARD PAGE ═══ -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumb">admin <span>/</span> overview</div>
+            <h1>Dashboard</h1>
+            <p>All projects at a glance.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="dash-add-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M8 3v10M3 8h10"/></svg>
+            New project
+          </button>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="stat-tile-icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h12M2 8h9M2 11.5h6"/></svg>
+            </div>
+            <div class="stat-tile-label">Total projects</div>
+            <div class="stat-tile-value" id="stat-total">0</div>
+            <div class="stat-tile-sub">in your portfolio</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg>
+            </div>
+            <div class="stat-tile-label">Live</div>
+            <div class="stat-tile-value text-amber" id="stat-live">0</div>
+            <div class="stat-tile-sub">shipped projects</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="10" rx="2"/><path d="M5 14h6M8 12v2"/></svg>
+            </div>
+            <div class="stat-tile-label">Screenshots</div>
+            <div class="stat-tile-value" id="stat-media">0</div>
+            <div class="stat-tile-sub">uploaded images</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-tile-icon">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h12v12H2z"/><path d="M6.5 6L10 8l-3.5 2V6z"/></svg>
+            </div>
+            <div class="stat-tile-label">Demo links</div>
+            <div class="stat-tile-value" id="stat-demos">0</div>
+            <div class="stat-tile-sub">live demos & videos</div>
+          </div>
+        </div>
+
+        <div class="section-divider"><span>Recent projects</span></div>
+
+        <div id="dash-proj-list"></div>
+      </div>
+
+      <!-- ═══ PROJECTS PAGE ═══ -->
+      <div class="page" id="page-projects">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumb">admin <span>/</span> projects</div>
+            <h1>Projects</h1>
+            <p>Add, edit and manage your portfolio projects.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="proj-add-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13"><path d="M8 3v10M3 8h10"/></svg>
+            Add project
+          </button>
+        </div>
+
+        <div class="project-toolbar">
+          <div class="search-wrap">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="7" cy="7" r="4.5"/><path d="M12.5 12.5l-3-3"/></svg>
+            <input class="search-input" id="proj-search" placeholder="Search projects…" autocomplete="off">
+          </div>
+          <div class="filter-chips">
+            <button class="chip active" data-filter="all">All</button>
+            <button class="chip" data-filter="live">Live</button>
+            <button class="chip" data-filter="development">In dev</button>
+            <button class="chip" data-filter="concept">Concept</button>
+          </div>
+        </div>
+
+        <div class="proj-table">
+          <div class="proj-table-head">
+            <span>Project</span>
+            <span>Status</span>
+            <span class="col-category">Category</span>
+            <span class="col-media">Media</span>
+            <span></span>
+          </div>
+          <div id="proj-list-body"></div>
+        </div>
+      </div>
+
+      <!-- ═══ MEDIA PAGE ═══ -->
+      <div class="page" id="page-media">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumb">admin <span>/</span> media</div>
+            <h1>Media</h1>
+            <p>All screenshots across your projects.</p>
+          </div>
+        </div>
+        <div class="section-divider"><span>All screenshots</span></div>
+        <div class="media-grid" id="media-grid-all"></div>
+        <div id="media-empty" class="empty-state" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <h3>No screenshots yet</h3>
+          <p>Add screenshots to a project to see them here.</p>
+          <button class="btn btn-primary btn-sm" data-page="projects" onclick="switchPage('projects')">Go to projects</button>
+        </div>
+      </div>
+
+      <!-- ═══ EXPORT PAGE ═══ -->
+      <div class="page" id="page-export">
+        <div class="page-header">
+          <div class="page-header-left">
+            <div class="breadcrumb">admin <span>/</span> export</div>
+            <h1>Export</h1>
+            <p>Copy project data to update your portfolio pages.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="export-copy-btn">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" width="13" height="13"><rect x="6" y="1" width="9" height="11" rx="2"/><path d="M4 4H2a1 1 0 00-1 1v9a1 1 0 001 1h9a1 1 0 001-1v-2"/></svg>
+            Copy JSON
+          </button>
+        </div>
+        <div class="settings-grid">
+          <div>
+            <div class="export-box">
+              <div class="export-box-header">
+                <span class="export-box-title">projects.json</span>
+                <button class="btn btn-ghost btn-sm" id="export-dl-btn">Download</button>
+              </div>
+              <pre class="export-code" id="export-json-preview"></pre>
+            </div>
+          </div>
+          <div>
+            <div class="settings-card">
+              <div class="settings-card-header">
+                <div class="settings-card-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 7v4M8 5.5v.5"/></svg>
+                </div>
+                <span class="settings-card-title">About the admin panel</span>
+              </div>
+              <div class="settings-card-body">
+                <div class="info-row">
+                  <span class="info-row-label">Storage</span>
+                  <span class="info-row-value">localStorage</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-row-label">Projects</span>
+                  <span class="info-row-value" id="info-proj-count">—</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-row-label">Total screenshots</span>
+                  <span class="info-row-value" id="info-media-count">—</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-row-label">Last saved</span>
+                  <span class="info-row-value" id="info-last-saved">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="settings-card" style="margin-top:14px">
+              <div class="settings-card-header">
+                <div class="settings-card-icon">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h12v12H2z"/><path d="M6.5 6L10 8l-3.5 2V6z"/></svg>
+                </div>
+                <span class="settings-card-title">Quick actions</span>
+              </div>
+              <div class="settings-card-body" style="display:flex;flex-direction:column;gap:9px">
+                <button class="btn btn-ghost w-full btn-sm" onclick="switchPage('projects');openDrawer()">
+                  + Add a project
+                </button>
+                <button class="btn btn-ghost w-full btn-sm" id="clear-data-btn" style="color:var(--red)">
+                  Clear all data
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- end app-body -->
+
+  <!-- ═══ DRAWER (Add / Edit Project) ═══ -->
+  <div class="modal-backdrop" id="drawer-backdrop">
+    <div class="drawer" id="project-drawer">
+      <div class="drawer-header">
+        <span class="drawer-title" id="drawer-title">New project</span>
+        <button class="drawer-close" id="drawer-close-btn">✕</button>
+      </div>
+      <div class="drawer-body">
+
+        <!-- BASIC INFO -->
+        <div class="form-section">
+          <div class="form-section-title">Basic info</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Project name <span style="color:var(--red)">*</span></label>
+              <input type="text" id="f-name" placeholder="e.g. BusinessOS" maxlength="60">
+            </div>
+            <div class="form-group">
+              <label for="f-icon">Icon letter(s)</label>
+              <input type="text" id="f-icon" placeholder="e.g. B" maxlength="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-tagline">Tagline</label>
+            <input type="text" id="f-tagline" placeholder="One punchy sentence about the project" maxlength="100">
+          </div>
+          <div class="form-group">
+            <label for="f-desc">Description</label>
+            <textarea id="f-desc" placeholder="Explain what the project does and who it's for…" maxlength="400"></textarea>
+            <span class="char-count" id="f-desc-count">0 / 400</span>
+          </div>
+        </div>
+
+        <!-- STATUS & CATEGORY -->
+        <div class="form-section">
+          <div class="form-section-title">Status & category</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-status">Status</label>
+              <select id="f-status">
+                <option value="live">Live</option>
+                <option value="development" selected>In development</option>
+                <option value="concept">Concept</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-category">Category</label>
+              <select id="f-category">
+                <option value="saas">SaaS & business</option>
+                <option value="mobile">Mobile & productivity</option>
+                <option value="concept">Concept</option>
+                <option value="web">Web app</option>
+                <option value="tool">Dev tool</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Tags <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)">(press Enter to add)</span></label>
+            <div class="tags-input-wrap" id="tags-wrap">
+              <input class="tags-input" id="tags-input" placeholder="e.g. Next.js">
+            </div>
+            <span class="tags-hint">Type a tag and press Enter or comma to add it.</span>
+          </div>
+        </div>
+
+        <!-- LINKS -->
+        <div class="form-section">
+          <div class="form-section-title">Links</div>
+          <div class="form-group">
+            <label for="f-demo">Demo link</label>
+            <input type="url" id="f-demo" placeholder="https://app.example.com">
+          </div>
+          <div class="form-group">
+            <label for="f-video">How-to video</label>
+            <input type="url" id="f-video" placeholder="https://youtube.com/watch?v=...">
+          </div>
+          <div class="form-group">
+            <label for="f-repo">GitHub / repo link</label>
+            <input type="url" id="f-repo" placeholder="https://github.com/...">
+          </div>
+        </div>
+
+        <!-- SCREENSHOTS -->
+        <div class="form-section">
+          <div class="form-section-title">Screenshots</div>
+          <div class="screenshot-zone" id="screenshot-zone">
+            <input type="file" id="screenshot-input" accept="image/*" multiple>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <p>Drop images here or click to browse</p>
+            <small>PNG, JPG, WebP — stored as base64 in localStorage</small>
+          </div>
+          <div class="screenshot-grid" id="screenshot-grid"></div>
+        </div>
+
+      </div>
+      <div class="drawer-footer">
+        <button class="btn btn-ghost" id="drawer-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="drawer-save-btn">Save project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONFIRM DIALOG ═══ -->
+  <div class="confirm-modal" id="confirm-modal">
+    <div class="confirm-box">
+      <h3 id="confirm-title">Delete project?</h3>
+      <p id="confirm-body">This will permanently delete the project and all its media. This cannot be undone.</p>
+      <div class="confirm-actions">
+        <button class="btn btn-ghost btn-sm" id="confirm-cancel">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="confirm-ok">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ FAB ═══ -->
+  <div class="fab" id="fab">
+    <div class="fab-menu">
+      <div class="fab-action" id="fab-add-proj">
+        <span class="fab-action-label">Add project</span>
+        <button class="fab-action-btn">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h12M2 8h9M2 11.5h6"/></svg>
+        </button>
+      </div>
+      <div class="fab-action" id="fab-export">
+        <span class="fab-action-label">Export JSON</span>
+        <button class="fab-action-btn">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v8m-3-3 3 3 3-3"/><path d="M3 11v2h10v-2"/></svg>
+        </button>
+      </div>
+    </div>
+    <button class="fab-main" id="fab-toggle" title="Quick actions">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M3 8h10"/></svg>
+    </button>
+  </div>
+
+</div><!-- end #app -->
+
+<!-- ═══ TOAST CONTAINER ═══ -->
+<div id="toast-container"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+const STORE_KEY = 'shadtech_admin_v2';
+const PWD = 'shadtech';
+
+let state = {
+  projects: [],
+  lastSaved: null
+};
+
+let editingId = null;
+let currentTags = [];
+let currentScreenshots = [];
+let activeFilter = 'all';
+let searchQuery = '';
+let confirmCallback = null;
+
+/* ══════════════════════════════════════════
+   PERSISTENCE
+══════════════════════════════════════════ */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) state = JSON.parse(raw);
+    if (!state.projects) state.projects = [];
+  } catch(e) { state = { projects: [] }; }
+}
+
+function saveState() {
+  state.lastSaved = new Date().toISOString();
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+}
+
+/* ══════════════════════════════════════════
+   UTILS
+══════════════════════════════════════════ */
+function uid() {
+  return 'p_' + Math.random().toString(36).slice(2, 9);
+}
+
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function timeAgo(iso) {
+  if (!iso) return '—';
+  const diff = Date.now() - new Date(iso).getTime();
+  const m = Math.floor(diff / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.floor(m / 60);
+  if (h < 24) return `${h}h ago`;
+  return `${Math.floor(h/24)}d ago`;
+}
+
+function statusClass(s) {
+  return { live:'status-live', development:'status-dev', concept:'status-concept' }[s] || 'status-dev';
+}
+
+function statusLabel(s) {
+  return { live:'Live', development:'In dev', concept:'Concept' }[s] || s;
+}
+
+/* ══════════════════════════════════════════
+   CURSOR GLOW
+══════════════════════════════════════════ */
+const glow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+});
+
+/* ══════════════════════════════════════════
+   SHRINK NAV ON SCROLL
+══════════════════════════════════════════ */
+const topNav = document.getElementById('top-nav');
+const appBody = document.getElementById('app-body');
+const sidebar = document.getElementById('sidebar');
+
+window.addEventListener('scroll', () => {
+  const shrunk = window.scrollY > 40;
+  topNav.classList.toggle('shrunk', shrunk);
+  appBody.classList.toggle('shrunk', shrunk);
+  sidebar.classList.toggle('shrunk', shrunk);
+}, { passive: true });
+
+/* ══════════════════════════════════════════
+   LOGIN
+══════════════════════════════════════════ */
+const loginScreen = document.getElementById('login-screen');
+const app = document.getElementById('app');
+const loginBtn = document.getElementById('login-btn');
+const pwdInput = document.getElementById('pwd-input');
+const loginErr = document.getElementById('login-err');
+
+function tryLogin() {
+  if (pwdInput.value === PWD) {
+    loginScreen.style.display = 'none';
+    app.classList.add('visible');
+    loadState();
+    renderAll();
+    toast('Welcome back', 'SHAD TECH Admin', 'info');
+  } else {
+    loginErr.style.display = 'block';
+    pwdInput.value = '';
+    pwdInput.focus();
+  }
+}
+
+loginBtn.addEventListener('click', tryLogin);
+pwdInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  app.classList.remove('visible');
+  loginScreen.style.display = 'flex';
+  pwdInput.value = '';
+});
+
+/* ══════════════════════════════════════════
+   PAGE NAVIGATION
+══════════════════════════════════════════ */
+function switchPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab,.sidebar-link').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id)?.classList.add('active');
+  document.querySelectorAll(`[data-page="${id}"]`).forEach(b => b.classList.add('active'));
+  if (id === 'export') renderExport();
+  if (id === 'media') renderMedia();
+}
+
+document.querySelectorAll('[data-page]').forEach(btn => {
+  btn.addEventListener('click', e => {
+    const pg = btn.getAttribute('data-page');
+    if (pg) { e.preventDefault(); switchPage(pg); }
+  });
+});
+
+/* ══════════════════════════════════════════
+   FAB
+══════════════════════════════════════════ */
+const fab = document.getElementById('fab');
+const fabToggle = document.getElementById('fab-toggle');
+fabToggle.addEventListener('click', () => fab.classList.toggle('open'));
+document.getElementById('fab-add-proj').addEventListener('click', () => {
+  fab.classList.remove('open');
+  switchPage('projects');
+  openDrawer();
+});
+document.getElementById('fab-export').addEventListener('click', () => {
+  fab.classList.remove('open');
+  switchPage('export');
+});
+document.addEventListener('click', e => {
+  if (!fab.contains(e.target)) fab.classList.remove('open');
+});
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+function toast(title, detail, type = 'info') {
+  const c = document.getElementById('toast-container');
+  const icons = {
+    success: `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 6l3 3 5-5"/></svg>`,
+    error:   `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 2l8 8M10 2l-8 8"/></svg>`,
+    info:    `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 5v4M6 3.5v.5"/></svg>`
+  };
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = `
+    <div class="toast-icon ${type}">${icons[type]||icons.info}</div>
+    <div class="toast-text"><strong>${esc(title)}</strong><span>${esc(detail)}</span></div>
+    <button class="toast-close">✕</button>
+  `;
+  el.querySelector('.toast-close').addEventListener('click', () => removeToast(el));
+  c.appendChild(el);
+  setTimeout(() => removeToast(el), 4000);
+}
+
+function removeToast(el) {
+  el.classList.add('out');
+  setTimeout(() => el.remove(), 220);
+}
+
+/* ══════════════════════════════════════════
+   CONFIRM DIALOG
+══════════════════════════════════════════ */
+function confirm(title, body, okLabel, cb) {
+  document.getElementById('confirm-title').textContent = title;
+  document.getElementById('confirm-body').textContent = body;
+  document.getElementById('confirm-ok').textContent = okLabel || 'Confirm';
+  confirmCallback = cb;
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+document.getElementById('confirm-cancel').addEventListener('click', () => {
+  document.getElementById('confirm-modal').classList.remove('open');
+  confirmCallback = null;
+});
+document.getElementById('confirm-ok').addEventListener('click', () => {
+  document.getElementById('confirm-modal').classList.remove('open');
+  if (confirmCallback) { confirmCallback(); confirmCallback = null; }
+});
+
+/* ══════════════════════════════════════════
+   RENDER STATS
+══════════════════════════════════════════ */
+function renderStats() {
+  const projs = state.projects;
+  const totalMedia = projs.reduce((n, p) => n + (p.screenshots?.length || 0), 0);
+  const totalDemos = projs.filter(p => p.demoLink || p.videoLink).length;
+  const liveCount  = projs.filter(p => p.status === 'live').length;
+
+  document.getElementById('stat-total').textContent = projs.length;
+  document.getElementById('stat-live').textContent  = liveCount;
+  document.getElementById('stat-media').textContent = totalMedia;
+  document.getElementById('stat-demos').textContent = totalDemos;
+
+  document.getElementById('sidebar-proj-count').textContent  = projs.length;
+  document.getElementById('sidebar-media-count').textContent = totalMedia;
+
+  document.getElementById('info-proj-count').textContent  = projs.length;
+  document.getElementById('info-media-count').textContent = totalMedia;
+  document.getElementById('info-last-saved').textContent  = timeAgo(state.lastSaved);
+}
+
+/* ══════════════════════════════════════════
+   RENDER PROJECT LIST
+══════════════════════════════════════════ */
+function filteredProjects() {
+  return state.projects.filter(p => {
+    const matchFilter = activeFilter === 'all' || p.status === activeFilter;
+    const q = searchQuery.toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || (p.tagline || '').toLowerCase().includes(q);
+    return matchFilter && matchSearch;
+  });
+}
+
+function renderProjRow(p) {
+  const mediaCount = p.screenshots?.length || 0;
+  const hasDemo    = p.demoLink || p.videoLink ? 1 : 0;
+  return `
+    <div class="proj-row" data-id="${p.id}">
+      <div class="proj-name">
+        <div class="proj-icon">${esc(p.icon || p.name[0])}</div>
+        <div>
+          <div class="proj-title">${esc(p.name)}</div>
+          <span class="proj-id">${p.id}</span>
+        </div>
+      </div>
+      <div>
+        <span class="status-badge ${statusClass(p.status)}">
+          <span class="status-badge-dot"></span>
+          ${statusLabel(p.status)}
+        </span>
+      </div>
+      <div class="proj-meta col-category">${esc(p.category || '—')}</div>
+      <div class="proj-media-count col-media">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="10" rx="2"/><path d="M5 14h6M8 12v2"/></svg>
+        ${mediaCount}
+        ${hasDemo ? `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left:6px;color:var(--amber)"><path d="M2 2h12v12H2z"/><path d="M6.5 6L10 8l-3.5 2V6z"/></svg>` : ''}
+      </div>
+      <div class="row-actions">
+        <button class="icon-btn" title="Edit" onclick="openDrawer('${p.id}')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 2l3 3-9 9H2v-3L11 2z"/></svg>
+        </button>
+        <button class="icon-btn danger" title="Delete" onclick="deleteProject('${p.id}')">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M5 4V2h6v2M6 7v5M10 7v5"/><rect x="3" y="4" width="10" height="10" rx="1.5"/></svg>
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderProjectList() {
+  const list = filteredProjects();
+  const body = document.getElementById('proj-list-body');
+  if (!list.length) {
+    body.innerHTML = `
+      <div class="empty-state" style="border:none;padding:48px 20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+        <h3>${searchQuery || activeFilter !== 'all' ? 'No results' : 'No projects yet'}</h3>
+        <p>${searchQuery || activeFilter !== 'all' ? 'Try a different filter or search term.' : 'Add your first project to get started.'}</p>
+        ${!searchQuery && activeFilter === 'all' ? `<button class="btn btn-primary btn-sm" onclick="openDrawer()">Add first project</button>` : ''}
+      </div>`;
+    return;
+  }
+  body.innerHTML = list.map(renderProjRow).join('');
+}
+
+function renderDashProj() {
+  const list = state.projects.slice(0, 6);
+  const el = document.getElementById('dash-proj-list');
+  if (!list.length) {
+    el.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+        <h3>No projects yet</h3>
+        <p>Add your first project to populate the dashboard.</p>
+        <button class="btn btn-primary btn-sm" onclick="openDrawer()">Add project</button>
+      </div>`;
+    return;
+  }
+  el.innerHTML = `
+    <div class="proj-table">
+      <div class="proj-table-head">
+        <span>Project</span><span>Status</span>
+        <span class="col-category">Category</span>
+        <span class="col-media">Media</span>
+        <span></span>
+      </div>
+      ${list.map(renderProjRow).join('')}
+    </div>`;
+}
+
+/* ══════════════════════════════════════════
+   RENDER MEDIA
+══════════════════════════════════════════ */
+function renderMedia() {
+  const grid = document.getElementById('media-grid-all');
+  const empty = document.getElementById('media-empty');
+  const all = [];
+  state.projects.forEach(p => {
+    (p.screenshots || []).forEach((src, i) => {
+      all.push({ src, projName: p.name, projId: p.id, idx: i });
+    });
+  });
+  if (!all.length) {
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = all.map(m => `
+    <div class="media-card">
+      <div class="media-thumb">
+        <img src="${m.src}" alt="${esc(m.projName)} screenshot ${m.idx+1}" loading="lazy">
+      </div>
+      <div class="media-card-info">
+        <div class="media-card-title">${esc(m.projName)}</div>
+        <div class="media-card-meta">Screenshot ${m.idx+1}</div>
+      </div>
+      <div class="media-card-actions">
+        <button class="btn btn-ghost btn-sm" onclick="removeScreenshotGlobal('${m.projId}', ${m.idx})">Remove</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function removeScreenshotGlobal(projId, idx) {
+  const p = state.projects.find(x => x.id === projId);
+  if (!p) return;
+  p.screenshots.splice(idx, 1);
+  saveState();
+  renderAll();
+  toast('Screenshot removed', p.name, 'success');
+}
+
+/* ══════════════════════════════════════════
+   RENDER EXPORT
+══════════════════════════════════════════ */
+function renderExport() {
+  renderStats();
+  const preview = document.getElementById('export-json-preview');
+  const data = { projects: state.projects.map(p => ({ ...p, screenshots: `[${(p.screenshots||[]).length} image(s)]` })) };
+  preview.textContent = JSON.stringify({ projects: state.projects.map(p => ({
+    id: p.id,
+    name: p.name,
+    tagline: p.tagline,
+    description: p.description,
+    status: p.status,
+    category: p.category,
+    icon: p.icon,
+    tags: p.tags,
+    demoLink: p.demoLink,
+    videoLink: p.videoLink,
+    repoLink: p.repoLink,
+    screenshotCount: (p.screenshots||[]).length,
+    updatedAt: p.updatedAt
+  }))}, null, 2);
+}
+
+document.getElementById('export-copy-btn').addEventListener('click', () => {
+  navigator.clipboard.writeText(JSON.stringify(state, null, 2))
+    .then(() => toast('Copied!', 'Full JSON (with screenshots) in clipboard', 'success'))
+    .catch(() => toast('Copy failed', 'Try manually selecting the code', 'error'));
+});
+
+document.getElementById('export-dl-btn').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'shadtech-projects.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('Downloaded', 'shadtech-projects.json', 'success');
+});
+
+document.getElementById('clear-data-btn').addEventListener('click', () => {
+  confirm('Clear all data?', 'This will delete all projects and media permanently. This cannot be undone.', 'Clear everything', () => {
+    state = { projects: [] };
+    saveState();
+    renderAll();
+    toast('All data cleared', 'Starting fresh', 'info');
+  });
+});
+
+/* ══════════════════════════════════════════
+   FILTERS & SEARCH
+══════════════════════════════════════════ */
+document.querySelectorAll('.chip[data-filter]').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-filter]').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    activeFilter = c.getAttribute('data-filter');
+    renderProjectList();
+  });
+});
+
+document.getElementById('proj-search').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  renderProjectList();
+});
+
+/* ══════════════════════════════════════════
+   DRAWER
+══════════════════════════════════════════ */
+function openDrawer(id = null) {
+  editingId = id;
+  currentTags = [];
+  currentScreenshots = [];
+
+  const p = id ? state.projects.find(x => x.id === id) : null;
+  document.getElementById('drawer-title').textContent = p ? `Edit — ${p.name}` : 'New project';
+
+  document.getElementById('f-name').value     = p?.name || '';
+  document.getElementById('f-icon').value     = p?.icon || '';
+  document.getElementById('f-tagline').value  = p?.tagline || '';
+  document.getElementById('f-desc').value     = p?.description || '';
+  document.getElementById('f-status').value   = p?.status || 'development';
+  document.getElementById('f-category').value = p?.category || 'saas';
+  document.getElementById('f-demo').value     = p?.demoLink || '';
+  document.getElementById('f-video').value    = p?.videoLink || '';
+  document.getElementById('f-repo').value     = p?.repoLink || '';
+
+  updateCharCount();
+
+  currentTags = [...(p?.tags || [])];
+  currentScreenshots = [...(p?.screenshots || [])];
+
+  renderTagPills();
+  renderScreenshotGrid();
+
+  document.getElementById('drawer-backdrop').classList.add('open');
+  setTimeout(() => document.getElementById('f-name').focus(), 350);
+}
+
+function closeDrawer() {
+  document.getElementById('drawer-backdrop').classList.remove('open');
+  editingId = null;
+  currentTags = [];
+  currentScreenshots = [];
+}
+
+document.getElementById('drawer-backdrop').addEventListener('click', e => {
+  if (e.target === document.getElementById('drawer-backdrop')) closeDrawer();
+});
+document.getElementById('drawer-close-btn').addEventListener('click', closeDrawer);
+document.getElementById('drawer-cancel-btn').addEventListener('click', closeDrawer);
+
+document.getElementById('drawer-save-btn').addEventListener('click', saveProject);
+document.getElementById('dash-add-btn').addEventListener('click', () => { switchPage('projects'); openDrawer(); });
+document.getElementById('proj-add-btn').addEventListener('click', () => openDrawer());
+
+/* ══════════════════════════════════════════
+   CHAR COUNT
+══════════════════════════════════════════ */
+document.getElementById('f-desc').addEventListener('input', updateCharCount);
+function updateCharCount() {
+  const v = document.getElementById('f-desc').value.length;
+  document.getElementById('f-desc-count').textContent = `${v} / 400`;
+}
+
+/* ══════════════════════════════════════════
+   TAGS
+══════════════════════════════════════════ */
+function renderTagPills() {
+  const wrap = document.getElementById('tags-wrap');
+  const input = document.getElementById('tags-input');
+  wrap.querySelectorAll('.tag-pill').forEach(t => t.remove());
+  currentTags.forEach((t, i) => {
+    const pill = document.createElement('span');
+    pill.className = 'tag-pill';
+    pill.innerHTML = `${esc(t)}<button type="button" title="Remove">×</button>`;
+    pill.querySelector('button').addEventListener('click', () => {
+      currentTags.splice(i, 1);
+      renderTagPills();
+    });
+    wrap.insertBefore(pill, input);
+  });
+}
+
+document.getElementById('tags-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(/,$/,'');
+    if (val && !currentTags.includes(val)) {
+      currentTags.push(val);
+      renderTagPills();
+    }
+    e.target.value = '';
+  } else if (e.key === 'Backspace' && !e.target.value && currentTags.length) {
+    currentTags.pop();
+    renderTagPills();
+  }
+});
+
+/* ══════════════════════════════════════════
+   SCREENSHOTS
+══════════════════════════════════════════ */
+const screenshotInput = document.getElementById('screenshot-input');
+const screenshotZone  = document.getElementById('screenshot-zone');
+
+screenshotInput.addEventListener('change', e => {
+  handleFiles(Array.from(e.target.files));
+  e.target.value = '';
+});
+
+screenshotZone.addEventListener('dragover', e => {
+  e.preventDefault();
+  screenshotZone.classList.add('drag-over');
+});
+screenshotZone.addEventListener('dragleave', () => screenshotZone.classList.remove('drag-over'));
+screenshotZone.addEventListener('drop', e => {
+  e.preventDefault();
+  screenshotZone.classList.remove('drag-over');
+  handleFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+});
+
+function handleFiles(files) {
+  if (!files.length) return;
+  let loaded = 0;
+  files.forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      currentScreenshots.push(e.target.result);
+      loaded++;
+      if (loaded === files.length) renderScreenshotGrid();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderScreenshotGrid() {
+  const grid = document.getElementById('screenshot-grid');
+  grid.innerHTML = currentScreenshots.map((src, i) => `
+    <div class="screenshot-thumb">
+      <img src="${src}" alt="Screenshot ${i+1}">
+      <span class="screenshot-thumb-label">img_${String(i+1).padStart(2,'0')}</span>
+      <button class="screenshot-thumb-remove" title="Remove" onclick="removeScreenshot(${i})">✕</button>
+    </div>
+  `).join('');
+}
+
+function removeScreenshot(i) {
+  currentScreenshots.splice(i, 1);
+  renderScreenshotGrid();
+}
+
+/* ══════════════════════════════════════════
+   SAVE / DELETE PROJECT
+══════════════════════════════════════════ */
+function saveProject() {
+  const name = document.getElementById('f-name').value.trim();
+  if (!name) {
+    toast('Name required', 'Please enter a project name.', 'error');
+    document.getElementById('f-name').focus();
+    return;
+  }
+
+  const proj = {
+    id:          editingId || uid(),
+    name,
+    icon:        document.getElementById('f-icon').value.trim() || name[0].toUpperCase(),
+    tagline:     document.getElementById('f-tagline').value.trim(),
+    description: document.getElementById('f-desc').value.trim(),
+    status:      document.getElementById('f-status').value,
+    category:    document.getElementById('f-category').value,
+    tags:        [...currentTags],
+    demoLink:    document.getElementById('f-demo').value.trim(),
+    videoLink:   document.getElementById('f-video').value.trim(),
+    repoLink:    document.getElementById('f-repo').value.trim(),
+    screenshots: [...currentScreenshots],
+    updatedAt:   new Date().toISOString(),
+    createdAt:   editingId ? (state.projects.find(p=>p.id===editingId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+  };
+
+  if (editingId) {
+    const idx = state.projects.findIndex(p => p.id === editingId);
+    if (idx >= 0) state.projects[idx] = proj;
+  } else {
+    state.projects.unshift(proj);
+  }
+
+  saveState();
+  closeDrawer();
+  renderAll();
+  toast(editingId ? 'Project updated' : 'Project added', name, 'success');
+}
+
+function deleteProject(id) {
+  const p = state.projects.find(x => x.id === id);
+  if (!p) return;
+  confirm(`Delete "${p.name}"?`, 'All screenshots and links for this project will be removed permanently.', 'Delete', () => {
+    state.projects = state.projects.filter(x => x.id !== id);
+    saveState();
+    renderAll();
+    toast('Deleted', p.name, 'info');
+  });
+}
+
+/* ══════════════════════════════════════════
+   RENDER ALL
+══════════════════════════════════════════ */
+function renderAll() {
+  renderStats();
+  renderProjectList();
+  renderDashProj();
+}
+
+/* ══════════════════════════════════════════
+   KEYBOARD SHORTCUTS
+══════════════════════════════════════════ */
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+    e.preventDefault();
+    switchPage('projects');
+    openDrawer();
+  }
+  if (e.key === 'Escape') {
+    closeDrawer();
+    document.getElementById('confirm-modal').classList.remove('open');
+    fab.classList.remove('open');
+  }
+});
+
+/* ══════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════ */
+// Pre-seed default projects from the existing site if storage is empty
+function seedDefaults() {
+  if (state.projects.length) return;
+  state.projects = [
+    {
+      id: 'p_businessos',
+      name: 'BusinessOS',
+      icon: 'B',
+      tagline: 'The operating system for growing businesses.',
+      description: 'A unified workspace designed to help small businesses manage customers, leads, conversations, invoices and day-to-day operations without juggling disconnected tools.',
+      status: 'live',
+      category: 'saas',
+      tags: ['Next.js','PostgreSQL','SME software'],
+      demoLink: '',
+      videoLink: '',
+      repoLink: '',
+      screenshots: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 'p_focusly',
+      name: 'FOCUSLY',
+      icon: 'F',
+      tagline: 'Make progress. Not pressure.',
+      description: 'A calm, ADHD-friendly productivity companion that turns overwhelming to-do lists into small, achievable steps — with gentle structure and encouragement instead of guilt.',
+      status: 'development',
+      category: 'mobile',
+      tags: ['SwiftUI','iOS','Productivity'],
+      demoLink: '',
+      videoLink: '',
+      repoLink: '',
+      screenshots: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 'p_genx',
+      name: 'GenX',
+      icon: 'X',
+      tagline: 'A clearer view of your trading world.',
+      description: 'A concept for a modern multi-device financial platform exploring trading tools, portfolio visibility and copy-trading experiences in one interface.',
+      status: 'concept',
+      category: 'concept',
+      tags: ['Fintech','Trading','Product research'],
+      demoLink: '',
+      videoLink: '',
+      repoLink: '',
+      screenshots: [],
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }
+  ];
+  saveState();
+}
+
+loadState();
+seedDefaults();
+</script>
+</body>
+</html>
