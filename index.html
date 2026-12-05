@@ -323,8 +323,17 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
 /* ══ SCROLL REVEAL ══ */
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .75s cubic-bezier(.22,1,.36,1)}
 .reveal.visible{opacity:1;transform:none}
-.reveal-left{opacity:0;transform:translateX(-28px);transition:opacity .7s,transform .75s cubic-bezier(.22,1,.36,1)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .78s cubic-bezier(.22,1,.36,1)}
 .reveal-left.visible{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .78s cubic-bezier(.22,1,.36,1)}
+.reveal-right.visible{opacity:1;transform:none}
+.reveal-scale{opacity:0;transform:scale(.95) translateY(16px);transition:opacity .75s cubic-bezier(.4,0,.2,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.reveal-scale.visible{opacity:1;transform:none}
+/* stagger-child: delay is set dynamically by JS */
+.stagger-child{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .72s cubic-bezier(.22,1,.36,1)}
+.stagger-child.visible{opacity:1;transform:none}
+.stagger-right{opacity:0;transform:translateX(24px);transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .72s cubic-bezier(.22,1,.36,1)}
+.stagger-right.visible{opacity:1;transform:none}
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
 @keyframes blink{50%{opacity:.3;box-shadow:0 0 4px var(--amber)}}
@@ -363,7 +372,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
-  .reveal,.load-reveal,.reveal-left{opacity:1;transform:none}
+  .reveal,.load-reveal,.reveal-left,.reveal-right,.reveal-scale,.stagger-child,.stagger-right{opacity:1;transform:none;filter:none}
   #cursor-glow,#hero-canvas{display:none}
 }
 </style>
@@ -462,7 +471,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
     </div>
     <div class="sect-divider" aria-hidden="true"><span>Projects</span></div>
     <div class="work-grid">
-      <article class="work-card reveal">
+      <article class="work-card stagger-child">
         <div class="work-meta">
           <div class="work-title"><span class="app-icon" aria-hidden="true">B</span><h3>BusinessOS</h3></div>
           <span class="stage">Live</span>
@@ -475,7 +484,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
           <div class="tags"><span class="tag">Next.js</span><span class="tag">PostgreSQL</span><span class="tag">SME software</span></div>
         </div>
       </article>
-      <article class="work-card reveal d1">
+      <article class="work-card stagger-child">
         <div class="work-meta">
           <div class="work-title"><span class="app-icon" aria-hidden="true">F</span><h3>FOCUSLY</h3></div>
           <span class="stage">In development</span>
@@ -502,7 +511,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
           <div class="tags"><span class="tag">SwiftUI</span><span class="tag">iOS</span><span class="tag">Productivity</span></div>
         </div>
       </article>
-      <article class="work-card wide reveal d2">
+      <article class="work-card wide stagger-child">
         <div class="work-meta">
           <div class="work-title"><span class="app-icon" aria-hidden="true">X</span><h3>GenX</h3></div>
           <span class="stage">Concept</span>
@@ -551,7 +560,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
       <div class="eyebrow"><span class="section-num">02 —</span>&nbsp; Who we are</div>
       <h2 id="about-h" style="margin-top:14px">Technology should<br><span class="gradient">make life better.</span></h2>
     </div>
-    <div class="about-copy reveal d1">
+    <div class="about-copy reveal-right d1">
       <p>SHAD TECH is a founder-led technology studio based in Uganda. We believe useful software can remove friction, open opportunities and help people do more with what they have.</p>
       <p>We're building from the ground up: learning from real challenges, developing products with care and sharing the journey honestly. <strong>We value progress, practical thinking and technology with a human purpose.</strong></p>
     </div>
@@ -572,9 +581,9 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
     <div class="about-grid">
       <div class="about-copy reveal">No inflated promises. No technology for technology's sake. Just a commitment to solving meaningful problems with clear, dependable digital experiences.</div>
       <div class="principles">
-        <div class="principle reveal"><span>01</span><div><strong>Listen first</strong><small>Understand people, context and the real problem before writing a line of code.</small></div></div>
-        <div class="principle reveal d1"><span>02</span><div><strong>Build thoughtfully</strong><small>Keep the experience simple, useful and reliable.</small></div></div>
-        <div class="principle reveal d2"><span>03</span><div><strong>Improve continuously</strong><small>Learn from feedback and make every iteration count.</small></div></div>
+        <div class="principle stagger-right"><span>01</span><div><strong>Listen first</strong><small>Understand people, context and the real problem before writing a line of code.</small></div></div>
+        <div class="principle stagger-right"><span>02</span><div><strong>Build thoughtfully</strong><small>Keep the experience simple, useful and reliable.</small></div></div>
+        <div class="principle stagger-right"><span>03</span><div><strong>Improve continuously</strong><small>Learn from feedback and make every iteration count.</small></div></div>
       </div>
     </div>
   </div>
@@ -583,7 +592,7 @@ h1{font:800 clamp(46px,6vw,76px)/1.0 'Syne',sans-serif;letter-spacing:-.04em;mar
 <!-- ══ CONTACT ══ -->
 <section class="section" id="contact" aria-labelledby="contact-h">
   <div class="wrap">
-    <div class="contact-panel reveal">
+    <div class="contact-panel reveal-scale">
       <div>
         <div class="eyebrow">Have an idea or a challenge?</div>
         <h2 id="contact-h">Let's build something that matters.</h2>
@@ -746,6 +755,8 @@ document.addEventListener('mousemove',e=>{
 /* ═══════════════════════════════════════
    SCROLL REVEALS
 ═══════════════════════════════════════ */
+
+// Individual directional reveals
 const revObs = new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(!e.isIntersecting) return;
@@ -754,9 +765,28 @@ const revObs = new IntersectionObserver(entries=>{
   });
 },{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 
-document.querySelectorAll('.reveal,.reveal-left').forEach(el=>{
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.reveal-scale').forEach(el=>{
   if(!el.classList.contains('visible')) revObs.observe(el);
 });
+
+// Stagger groups: observe a container, sequence its marked children on entry
+function makeStaggerObs(childSel, baseDelay, stepMs, threshold){
+  return new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      [...e.target.querySelectorAll(childSel)].forEach((child,i)=>{
+        child.style.transitionDelay = (baseDelay + i * stepMs) + 'ms';
+        requestAnimationFrame(()=>child.classList.add('visible'));
+      });
+    });
+  },{threshold, rootMargin:'0px 0px -30px 0px'});
+}
+
+const workStagger = makeStaggerObs('.stagger-child', 60, 110, .06);
+document.querySelectorAll('.work-grid').forEach(el=>workStagger.observe(el));
+
+const principleStagger = makeStaggerObs('.stagger-right', 80, 100, .08);
+document.querySelectorAll('.principles').forEach(el=>principleStagger.observe(el));
 
 /* ═══════════════════════════════════════
    MOBILE NAV
